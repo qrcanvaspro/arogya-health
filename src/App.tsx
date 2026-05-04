@@ -20,9 +20,18 @@ import {
 } from 'lucide-react';
 import { GoogleGenAI, Type } from "@google/genai";
 
-// Initialize Gemini
+// Initialize Gemini - Support both AI Studio and standard Vite env patterns
+const getApiKey = () => {
+  // In AI Studio/Managed environments
+  if (typeof process !== 'undefined' && process.env?.GEMINI_API_KEY) {
+    return process.env.GEMINI_API_KEY;
+  }
+  // In standard Vite deployments (like Netlify)
+  return (import.meta as any).env?.VITE_GEMINI_API_KEY || "";
+};
+
 const ai = new GoogleGenAI({ 
-  apiKey: process.env.GEMINI_API_KEY || "" 
+  apiKey: getApiKey()
 });
 
 type ResponseLanguage = 'English' | 'Hindi' | 'Hinglish';
@@ -141,9 +150,13 @@ export default function App() {
         resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 100);
 
-    } catch (err) {
-      console.error(err);
-      setError("Analysis failed. Please describe your symptoms again.");
+    } catch (err: any) {
+      console.error("Arogya AI Error:", err);
+      if (!getApiKey()) {
+        setError("API Key is missing. If you are on Netlify, please add VITE_GEMINI_API_KEY to your Environment Variables.");
+      } else {
+        setError(err.message || "Analysis failed. Please describe your symptoms again.");
+      }
     } finally {
       setIsAnalyzing(false);
     }
