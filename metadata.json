@@ -1,0 +1,6 @@
+{
+  "name": "Arogya AI",
+  "description": "AI-powered health companion that helps you understand symptoms, potential causes, and suggested next steps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["Symptom Analysis", "Health Guidance", "Wellness Support"]
+}

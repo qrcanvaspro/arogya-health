@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Primary Colors */
+  --color-indigo-950: #1E1B4B;
+  --color-indigo-900: #312E81;
+  --color-gold-500: #D4AF37;
+  --color-gold-400: #E5C76B;
+}
+
+@layer base {
+  body {
+    @apply bg-[#FCFAF7] text-slate-900 selection:bg-indigo-100;
+  }
+}
+
+@layer base {
+  body {
+    @apply antialiased selection:bg-indigo-500/30;
+  }
+}
+
+.bg-radial-at-t {
+  background-image: radial-gradient(circle at top, var(--tw-gradient-from), var(--tw-gradient-to));
+}
